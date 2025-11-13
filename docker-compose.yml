@@ -1,0 +1,18 @@
+services:
+  rpc_server:
+    build: .
+    command: python rpc_server.py
+    ports:
+      - "8000:8000"
+    volumes:
+      - .:/app
+    working_dir: /app
+
+  rpc_client:
+    build: .
+    command: python rpc_client.py
+    depends_on:
+      - rpc_server
+    volumes:
+      - .:/app
+    working_dir: /app
